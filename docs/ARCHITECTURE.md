@@ -3,4 +3,11 @@
 
 # Architecture
 
-`kyberlib-sdk-python` wraps `kyberlib` for its target ecosystem.
+`kyberlib-sdk-python` is an experimental preview. It is one pure-Python
+module, `src/kyberlib_sdk/__init__.py`, with no dependencies:
+
+- `MLKEM768_EK_LEN = 1184`, the ML-KEM-768 encapsulation key length in bytes.
+- `validate_ek_length(ek)`, which returns `True` when `ek` is `bytes` or
+  `bytearray` of exactly that length.
+
+It does not wrap or call `kyberlib` yet, and performs no ML-KEM operation.
