@@ -19,7 +19,11 @@ Report vulnerabilities privately via [GitHub Security Advisories](https://github
 Do not open public issues for security bugs. Include a description, the
 affected version or commit, and a reproducer if you have one.
 
-## Disclosure
+## Response and disclosure
+
+- Acknowledgement within 48 hours.
+- Triage and severity within 7 days.
+- Fix target within 30 days for critical issues.
 
 Reports are handled by coordinated disclosure: the fix is released first,
 then the advisory is published, crediting the reporter with their
