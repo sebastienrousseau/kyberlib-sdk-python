@@ -1,16 +1,16 @@
 {
-  "name": "kyberlib",
+  "name": "kyberlib-sdk-python",
   "build": {
     "dockerfile": "Dockerfile"
   },
   "customizations": {
     "vscode": {
       "extensions": [
-        "rust-lang.rust-analyzer",
+        "ms-python.python",
         "tamasfe.even-better-toml",
         "DavidAnson.vscode-markdownlint"
       ]
     }
   },
-  "postCreateCommand": "cargo fetch --locked && make check-docs"
+  "postCreateCommand": "make check-docs"
 }
