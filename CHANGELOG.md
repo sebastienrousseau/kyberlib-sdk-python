@@ -23,6 +23,8 @@
 - **Tooling**: the devcontainer uses a digest-pinned Python image instead of
   the Rust one; pre-commit runs only `make check-docs`, the one hook whose
   make target exists.
+- **Packaging metadata**: `project.license` is the SPDX string
+  `"Apache-2.0 OR MIT"`; setuptools deprecates the table form.
 
 ### Added
 
