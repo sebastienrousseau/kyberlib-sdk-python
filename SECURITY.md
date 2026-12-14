@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+
 # Security Policy
 
 ## Supported versions
@@ -28,3 +31,16 @@ affected version or commit, and a reproducer if you have one.
 Reports are handled by coordinated disclosure: the fix is released first,
 then the advisory is published, crediting the reporter with their
 permission.
+
+## Credit
+
+Reporters are credited by the name or handle they choose, in two places:
+the published GitHub Security Advisory (as a credited user) and the
+`CHANGELOG.md` entry for the release that carries the fix. A reporter who
+prefers to stay anonymous is not named anywhere. Tell us your preference
+in the report; without one, we ask before publishing.
+
+## Assurance
+
+[`docs/ASSURANCE-CASE.md`](docs/ASSURANCE-CASE.md) sets out the threat
+model, how input is validated, and which common weaknesses are countered.

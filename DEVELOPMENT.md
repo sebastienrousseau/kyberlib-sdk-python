@@ -3,22 +3,30 @@
 
 # Development
 
-Work in a virtual environment and install the package from the clone,
-because the tests import `kyberlib_sdk`:
+Work in a virtual environment and install the CI tools, which are pinned
+by version and hash in `requirements/ci.txt` (generated from
+`requirements/ci.in` by `make lock`). The package itself has no runtime
+dependencies, and the tests import it from `src/`, so it needs no install:
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install . pytest
+make install-tools
 ```
 
 Then:
 
-- `make ci` runs the pytest suite (`tests/test_sdk.py`).
+- `make test` runs the pytest suite in `tests/`.
+- `make coverage` runs the suite under coverage.py with branch measurement
+  and fails below 100% (`fail_under` in `pyproject.toml`).
+- `make lint` runs `ruff check` and `ruff format --check`.
+- `make typecheck` runs `mypy` in strict mode over `src/`, `tests/` and
+  `scripts/`.
 - `make check-docs` runs `scripts/check_docs.py`, which checks the README
   heading order, that `.github/pull_request_template.md` matches
   `PR-TEMPLATE.md`, and that `pyproject.toml`, `CITATION.cff` and
   `CHANGELOG.md` carry the same version.
+- `make ci` runs lint, typecheck, coverage and check-docs, as CI does.
 
 ## Fuzzing
 

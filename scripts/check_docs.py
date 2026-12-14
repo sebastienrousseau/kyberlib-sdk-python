@@ -47,7 +47,9 @@ def readme_errors() -> list[str]:
     errors = []
     if actual != EXPECTED_HEADINGS:
         errors.append(f"README.md headings {actual} differ from expected {EXPECTED_HEADINGS}")
-    errors += [f"README.md: unresolved template token {t}" for t in sorted(set(TOKEN.findall(readme)))]
+    errors += [
+        f"README.md: unresolved template token {t}" for t in sorted(set(TOKEN.findall(readme)))
+    ]
     return errors
 
 
@@ -79,7 +81,9 @@ def gh_field_errors() -> list[str]:
     for path in sorted(ROOT.glob("*.md")) + sorted((ROOT / "docs").rglob("*.md")):
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if GH_TITLE_FIELD.search(line):
-                errors.append(f"{path.relative_to(ROOT)}:{number}: gh has no `title` field; use `name`")
+                errors.append(
+                    f"{path.relative_to(ROOT)}:{number}: gh has no `title` field; use `name`"
+                )
     return errors
 
 
