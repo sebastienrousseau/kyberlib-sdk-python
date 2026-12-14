@@ -1,3 +1,4 @@
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
@@ -82,8 +83,8 @@ The package has no runtime dependencies.
 ## Requirements
 
 Python 3.10 or later, as declared in `pyproject.toml`. The package is pure
-Python. Its test passes on Python 3.10, 3.12 and 3.15 on Linux; it has not
-been tested on macOS or Windows.
+Python. CI runs its tests on Python 3.10, 3.11, 3.12, 3.13, 3.14 and 3.15 on
+Linux; it has not been tested on macOS or Windows.
 
 ---
 
@@ -175,7 +176,8 @@ None. The package has no options, environment variables or dependencies.
 ## Examples
 
 - The [Quick Start](#quick-start) above.
-- [`tests/test_sdk.py`](tests/test_sdk.py): the pytest test.
+- [`tests/test_sdk.py`](tests/test_sdk.py): the pytest suite, covering the
+  accepted types, rejected types and boundary lengths.
 - [`fuzz/fuzz_sdk.py`](fuzz/fuzz_sdk.py): the Atheris fuzz harness.
 
 ---
@@ -200,17 +202,20 @@ None. The package has no options, environment variables or dependencies.
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install . pytest
-make ci          # runs pytest against the installed package
-make check-docs  # README headings, PR template, version carriers
+make install-tools  # hash-pinned ruff, mypy, pytest and coverage
+make ci             # lint, mypy --strict, tests with 100% coverage gate, docs check
 ```
 
-`make ci` needs the package installed first: the tests import
-`kyberlib_sdk` and the repository has no pytest path configuration.
+The tests import `kyberlib_sdk` from `src/`, so no package install is
+needed. `make test`, `make coverage`, `make lint`, `make typecheck` and
+`make check-docs` run each step on its own.
 
-GitHub Actions runs `scripts/check_docs.py`, markdownlint, a REUSE lint and,
-on pull requests, dependency review and ClusterFuzzLite. The workflows do not
-run the pytest suite yet.
+On every pull request, GitHub Actions runs ruff and `mypy --strict`, the
+pytest suite under coverage.py on Python 3.10 to 3.15 with statement and
+branch coverage gated at 100%, a DCO sign-off check, `scripts/check_docs.py`,
+markdownlint, a REUSE lint, dependency review and ClusterFuzzLite. See
+[`CONTRIBUTING.md`](CONTRIBUTING.md) for the test policy and review
+standards.
 
 ---
 
@@ -226,6 +231,9 @@ package does no cryptography: a security issue in ML-KEM itself belongs to
 
 - [`DEVELOPMENT.md`](DEVELOPMENT.md)
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- [`docs/ASSURANCE-CASE.md`](docs/ASSURANCE-CASE.md): threat model and input validation
+- [`docs/ROADMAP.md`](docs/ROADMAP.md)
+- [`GOVERNANCE.md`](GOVERNANCE.md)
 - [`CHANGELOG.md`](CHANGELOG.md)
 - [`CONTRIBUTING.md`](CONTRIBUTING.md)
 

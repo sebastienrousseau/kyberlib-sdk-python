@@ -1,4 +1,37 @@
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+
 # Changelog
+
+## [Unreleased]
+
+### Added
+
+- **CI runs the tests**: a `Test (Python X)` job for Python 3.10 to 3.15 runs the
+  pytest suite under coverage.py with statement and branch coverage gated
+  at 100%, and a `Lint (ruff, mypy --strict)` job fails on any ruff
+  finding, unformatted file or mypy error. CI tools are pinned by version
+  and hash in `requirements/ci.txt`; the package still has no runtime
+  dependencies.
+- **DCO**: the `DCO` file and a `DCO sign-off` CI job that checks every
+  commit a pull request adds.
+- **Tests**: edge cases for `validate_ek_length` (boundary lengths, rejected
+  types, subclasses, no mutation) and a test that runs the README Quick
+  Start.
+- **Docs**: `docs/ASSURANCE-CASE.md` (threat model, input validation,
+  weaknesses countered) and `docs/ROADMAP.md`; `GOVERNANCE.md` gains roles,
+  access continuity and the bus factor; `CONTRIBUTING.md` gains the test
+  policy, code review standards and DCO sign-off; `SECURITY.md` says how
+  reporters are credited.
+- **Makefile**: `test`, `coverage`, `lint`, `format`, `typecheck`,
+  `install-tools` and `lock` targets; `make ci` runs them as CI does.
+
+### Changed
+
+- `validate_ek_length` is annotated as taking `object`, since it accepts
+  any value and returns `False` for non-bytes. Behaviour is unchanged.
+- Source, test, fuzz and script files carry SPDX copyright and licence
+  headers.
 
 ## [0.0.25] - 2026-12-12
 

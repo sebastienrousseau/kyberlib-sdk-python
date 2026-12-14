@@ -11,3 +11,7 @@ module, `src/kyberlib_sdk/__init__.py`, with no dependencies:
   `bytearray` of exactly that length.
 
 It does not wrap or call `kyberlib` yet, and performs no ML-KEM operation.
+
+The threat model and input-validation argument are in
+[`ASSURANCE-CASE.md`](ASSURANCE-CASE.md); planned work is in
+[`ROADMAP.md`](ROADMAP.md).
