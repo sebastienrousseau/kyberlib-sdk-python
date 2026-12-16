@@ -5,8 +5,8 @@
 
 ## Supported versions
 
-`kyberlib-sdk-python` is an experimental preview, and no version has been
-released yet. Once releases exist, only the latest `0.0.x` release receives
+`kyberlib-sdk-python` is an experimental preview, released as signed GitHub
+releases only (no PyPI package). Only the latest `0.0.x` release receives
 security fixes.
 
 ## Scope
