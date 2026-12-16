@@ -25,6 +25,9 @@
   reporters are credited.
 - **Makefile**: `test`, `coverage`, `lint`, `format`, `typecheck`,
   `install-tools` and `lock` targets; `make ci` runs them as CI does.
+- **Release verification**: `docs/VERIFYING.md` shows how to check a
+  release's `SHA256SUMS`, its SSH-signed tag against `KEYS.asc`, and that
+  the source archive is `git archive` of the tagged commit.
 
 ### Changed
 

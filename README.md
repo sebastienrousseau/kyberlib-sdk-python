@@ -233,6 +233,7 @@ package does no cryptography: a security issue in ML-KEM itself belongs to
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - [`docs/ASSURANCE-CASE.md`](docs/ASSURANCE-CASE.md): threat model and input validation
 - [`docs/ROADMAP.md`](docs/ROADMAP.md)
+- [`docs/VERIFYING.md`](docs/VERIFYING.md): check a release's checksum, signed tag and archive
 - [`GOVERNANCE.md`](GOVERNANCE.md)
 - [`CHANGELOG.md`](CHANGELOG.md)
 - [`CONTRIBUTING.md`](CONTRIBUTING.md)
