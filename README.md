@@ -193,7 +193,7 @@ None. The package has no options, environment variables or dependencies.
 - You need RFC 9935 key files or ML-KEM-512 or -1024 sizes: not supported.
 - You need a package from PyPI: none is published.
 - You need audited or production-ready code: this is an experimental
-  `0.0.26` preview, not independently audited, with an API that will change.
+  `0.0.27` preview, not independently audited, with an API that will change.
 
 ---
 
