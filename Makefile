@@ -28,6 +28,7 @@ typecheck:
 
 check-docs:
 	$(PYTHON) scripts/check_docs.py
+	$(PYTHON) scripts/test_release_notes.py
 
 install-tools:
 	$(PYTHON) -m pip install --require-hashes -r requirements/ci.txt
