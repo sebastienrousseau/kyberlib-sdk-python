@@ -3,7 +3,7 @@
 
 # Changelog
 
-## [Unreleased]
+## [0.0.26] - 2026-12-17
 
 ### Added
 
@@ -25,9 +25,15 @@
   reporters are credited.
 - **Makefile**: `test`, `coverage`, `lint`, `format`, `typecheck`,
   `install-tools` and `lock` targets; `make ci` runs them as CI does.
+- **Release verification**: `docs/VERIFYING.md` shows how to check a
+  release's `SHA256SUMS`, its SSH-signed tag against `KEYS.asc`, and that
+  the source archive is `git archive` of the tagged commit.
 
 ### Changed
 
+- **Version 0.0.26**: `pyproject.toml`, `CITATION.cff` and the release
+  workflow's dry-run version move from 0.0.25 to 0.0.26, in step with
+  kyberlib 0.0.26.
 - `validate_ek_length` is annotated as taking `object`, since it accepts
   any value and returns `False` for non-bytes. Behaviour is unchanged.
 - Source, test, fuzz and script files carry SPDX copyright and licence

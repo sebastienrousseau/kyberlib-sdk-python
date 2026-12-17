@@ -109,7 +109,7 @@ modulus check), so a `True` result is not a key validation.
 ## The kyberlib ecosystem
 
 kyberlib is one library and the tools built around it, all at version
-0.0.25. `kyberlib` and `kyberlib-wasm` are on crates.io.
+0.0.26. `kyberlib`, `kyberlib-simd` and `kyberlib-wasm` are on crates.io.
 `kyberlib-hybrid` and `kyberlib-pkcs8` are complete but stay
 unpublished until the third-party audit. The CLI, the C library and the
 two SDKs are experimental previews: built from source, not published,
@@ -193,7 +193,7 @@ None. The package has no options, environment variables or dependencies.
 - You need RFC 9935 key files or ML-KEM-512 or -1024 sizes: not supported.
 - You need a package from PyPI: none is published.
 - You need audited or production-ready code: this is an experimental
-  `0.0.25` preview, not independently audited, with an API that will change.
+  `0.0.26` preview, not independently audited, with an API that will change.
 
 ---
 
@@ -233,6 +233,7 @@ package does no cryptography: a security issue in ML-KEM itself belongs to
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - [`docs/ASSURANCE-CASE.md`](docs/ASSURANCE-CASE.md): threat model and input validation
 - [`docs/ROADMAP.md`](docs/ROADMAP.md)
+- [`docs/VERIFYING.md`](docs/VERIFYING.md): check a release's checksum, signed tag and archive
 - [`GOVERNANCE.md`](GOVERNANCE.md)
 - [`CHANGELOG.md`](CHANGELOG.md)
 - [`CONTRIBUTING.md`](CONTRIBUTING.md)
