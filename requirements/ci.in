@@ -4,6 +4,6 @@
 # Regenerate requirements/ci.txt with `make lock`.
 coverage==7.16.2 ; python_version < "3.11"
 coverage==7.18.0 ; python_version >= "3.11"
-mypy==2.4.1
+mypy==2.5.0
 pytest==9.2.0
 ruff==0.17.7
